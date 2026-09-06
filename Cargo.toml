@@ -13,6 +13,8 @@ path = "src/main.rs"
 name = "zero2prod"
 
 [dependencies]
-actix-web = "4.5.1"
-tokio = { version = "1.36.0", features = ["macros", "rt-multi-thread"]}
-reqwest = "0.11.24"
+actix-web = { version = "4.15.0", default-features = false, features = ["macros", "compress-brotli", "compress-gzip", "compress-zstd", "cookies", "unicode", "compat", "ws"] }
+tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread"]}
+
+[dev-dependencies]
+reqwest = "0.13"
