@@ -2,11 +2,11 @@ use std::net::TcpListener;
 use zero2prod::run;
 
 fn spawn_app() -> String {
-    let listener = TcpListener::bind("127.0.0.1:0").expect("Failedtobind randomport");
+    let listener = TcpListener::bind("127.0.0.1:0").expect("Failed to bind a random port.");
 
     let port = listener.local_addr().unwrap().port();
-    let server = zero2prod::run(listener).expect("Failedtobind address");
-    let _ = tokio::spawn(server);
+    let server = run(listener).expect("Failed to bind the address.");
+    tokio::spawn(server);
 
     format!("http://127.0.0.1:{}", port)
 }
@@ -17,7 +17,7 @@ async fn health_check_works() {
     let client = reqwest::Client::new();
 
     let response = client
-        .get(&format!("{}/health_check", &address))
+        .get(format!("{}/health_check", address))
         .send()
         .await
         .expect("Failed to execute request.");
